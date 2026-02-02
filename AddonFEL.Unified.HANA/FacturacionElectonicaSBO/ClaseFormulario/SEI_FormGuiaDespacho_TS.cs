@@ -1,0 +1,576 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using FacturacionElectonicaSBO.Conexiones;
+using FacturacionElectonicaSBO.Comunes;
+using System.Collections;
+
+namespace FacturacionElectonicaSBO.ClaseFormulario
+{
+    public class SEI_FormGuiaDespacho_TS
+    {
+        public static SAPbouiCOM.Form oForm = null;
+        public static ResultMessage result = new ResultMessage();
+        private static int idMB;
+
+        public static void m_SBO_Appl_dataEvent(ref SAPbouiCOM.BusinessObjectInfo BusinessObjectInfo, out bool BubbleEvent)
+        {
+            BubbleEvent = true;
+            SAPbobsCOM.StockTransfer oDoc = null;
+            SAPbobsCOM.Recordset oRec = null;
+            String QueryLimpiarFebosID = "";
+            String QueryEnvioAutomatico = "";
+
+            try
+            {
+                if (BusinessObjectInfo.BeforeAction == false)
+                {
+                    if (BusinessObjectInfo.ActionSuccess == true)
+                    {
+                        if (BusinessObjectInfo.EventType == SAPbouiCOM.BoEventTypes.et_FORM_DATA_ADD)
+                        {
+                            oDoc = (SAPbobsCOM.StockTransfer)Conexion_SBO.m_oCompany.GetBusinessObject(SAPbobsCOM.BoObjectTypes.oStockTransfer);
+                            oDoc.Browser.GetByKeys(oForm.BusinessObject.Key);
+
+                            //Limpiar FebosId de documento anterior ("Copiar desde").
+                            oRec = (SAPbobsCOM.Recordset)Conexion_SBO.m_oCompany.GetBusinessObject(SAPbobsCOM.BoObjectTypes.BoRecordset);
+                            QueryLimpiarFebosID = @"UPDATE OWTR SET ""U_SEI_FEBOSID"" = '' WHERE ""DocEntry""= '" + oDoc.DocEntry.ToString() + "'";
+                            oRec.DoQuery(QueryLimpiarFebosID);
+
+                            //oDoc = (SAPbobsCOM.StockTransfer)Conexion_SBO.m_oCompany.GetBusinessObject(SAPbobsCOM.BoObjectTypes.oStockTransfer);
+                            //if (oDoc.Browser.GetByKeys(BusinessObjectInfo.ObjectKey))
+                            //{
+                            //    Comunes.GeneraDTE_GuiaDespacho.ConstruirDTE(Int32.Parse(oDoc.DocEntry.ToString()), oDoc.UserFields.Fields.Item("").Value.ToString(), "GD");
+                            //}
+                        }
+                    }
+                }
+                else 
+                {
+                    if (BusinessObjectInfo.EventType == SAPbouiCOM.BoEventTypes.et_FORM_DATA_ADD)
+                    {
+                        //Validar descripcion de lineas.
+                        SAPbouiCOM.DBDataSource oDBDataSourceTabla = oForm.DataSources.DBDataSources.Item("OWTR");
+                        SAPbouiCOM.DBDataSource oDBDataLineTabla = oForm.DataSources.DBDataSources.Item("WTR1");
+
+                        String msjeError = String.Empty;
+                        Boolean validacion = true;
+                        String indicador = String.Empty;
+
+                        indicador = oDBDataSourceTabla.GetValue("U_SEI_IND", 0);
+
+                        if (indicador.Trim().Equals("52"))
+                        {
+                            for (int i = 0; i < oDBDataLineTabla.Size; i++)
+                            {
+                                if (oDBDataLineTabla.GetValue("Dscription", i).Replace(" ", String.Empty).Equals(""))
+                                {
+                                    msjeError = "-Todos los articulos deben tener descripcion.";
+                                    validacion = false;
+                                    break;
+                                }
+                            }
+
+                            if (validacion == false)
+                            {
+                                Conexion_SBO.m_SBO_Appl.MessageBox(msjeError, 1);
+                                Conexion_SBO.m_SBO_Appl.StatusBar.SetText(msjeError, SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Error);
+                                BubbleEvent = false;
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+
+                result = Msj_Appl.Errores(14, "m_SBO_Appl_DataEvent() > SEI_FormNotaCredito.cs " + ex.Message);
+                Conexion_SBO.m_SBO_Appl.StatusBar.SetText(result.Mensaje, SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Error);
+
+            }
+
+        }
+        public static void m_SBO_Appl_ItemEvent(string FormUID, ref SAPbouiCOM.ItemEvent pVal, out bool BubbleEvent)
+        {
+            FuncionesComunes oFC = null;
+            BubbleEvent = true;
+            String valorindicador = "";
+            int panelvl;
+            ArrayList formatosvalidos = new ArrayList();
+            SAPbouiCOM.EditText oEditext = null;
+            SAPbobsCOM.Recordset oRec = null;
+            formatosvalidos.AddRange(new string[] { "0","50", "52", "NA" });
+            SAPbobsCOM.StockTransfer oDoc = null;
+            String Serie = "";
+            String TipoImpresion = "";
+            String febosId = "";
+            String oBPLId = "";
+            String febos_ID = "";
+            try
+            {
+                if (pVal.FormTypeEx.Equals("-940"))
+                {
+                    if (pVal.BeforeAction == true)
+                    {
+                        if (pVal.EventType == SAPbouiCOM.BoEventTypes.et_FORM_LOAD)
+                        {
+                            if (pVal.FormMode == 3 || pVal.FormMode == 2)
+                            {
+                                SAPbouiCOM.ComboBox oComboboxITRS = null;
+                                SAPbouiCOM.ComboBox oComboboxIMPR = null;
+                                oForm = Conexion_SBO.m_SBO_Appl.Forms.Item(FormUID);
+                                String a = oForm.GetAsXML();
+
+                                oComboboxITRS = (SAPbouiCOM.ComboBox)oForm.Items.Item("U_SEI_ITRS").Specific;
+                                oComboboxIMPR = (SAPbouiCOM.ComboBox)oForm.Items.Item("U_SEI_IMPR").Specific;
+                                oComboboxITRS.Select("6", SAPbouiCOM.BoSearchKey.psk_ByValue);
+                                oComboboxIMPR.Select("0", SAPbouiCOM.BoSearchKey.psk_ByValue);
+
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    if (pVal.BeforeAction == true)
+                    {
+                        oForm = Conexion_SBO.m_SBO_Appl.Forms.Item(pVal.FormUID);
+
+                        if (pVal.EventType == SAPbouiCOM.BoEventTypes.et_ITEM_PRESSED)
+                        {
+                            if (pVal.ItemUID.Equals("1"))
+                            {
+                                if (pVal.FormMode == 3 || pVal.FormMode == 2)
+                                {
+                                    SAPbouiCOM.ComboBox oCombobox = null;
+                                    oForm = Conexion_SBO.m_SBO_Appl.Forms.Item(pVal.FormUID);
+                                    oCombobox = (SAPbouiCOM.ComboBox)oForm.Items.Item("SEI_IND").Specific;
+                                    valorindicador = oCombobox.Value;
+                                    oCombobox = (SAPbouiCOM.ComboBox)oForm.Items.Item("40").Specific;
+                                    Serie = oCombobox.Value;
+                                    if (!formatosvalidos.Contains(valorindicador.Trim()))
+                                    {
+                                        BubbleEvent = false;
+                                        result = Msj_Appl.Errores(9, "Ingrese un indicador financiero de Guia de Despacho electronica correcto: 0-50-52-NA"); ;
+                                        Conexion_SBO.m_SBO_Appl.StatusBar.SetText(result.Mensaje, SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Error);
+                                    }
+                                }
+ 
+                            }
+                            else if (pVal.ItemUID.Equals("bt_rpr"))
+                            {
+                                if (pVal.FormMode != 0)
+                                {
+                                    if (pVal.EventType == SAPbouiCOM.BoEventTypes.et_ITEM_PRESSED)
+                                    {
+                                        result = btn_EnviarSII();
+
+                                        if (result != null && result.Success)
+                                        {
+                                            Conexion_SBO.m_SBO_Appl.ActivateMenuItem("1304");
+                                        }
+                                    }
+                                }
+                                else 
+                                {
+                                    Conexion_SBO.m_SBO_Appl.StatusBar.SetText("No se puede enviar documento. Documento no creado.", SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Error);
+                                }
+                            }
+                            else if (pVal.ItemUID.Equals("bt_pdf"))
+                            {
+                                if (pVal.FormMode != 0)
+                                {
+                                    oFC = new FuncionesComunes();
+                                    if (pVal.EventType == SAPbouiCOM.BoEventTypes.et_ITEM_PRESSED)
+                                    {
+                                        oDoc = (SAPbobsCOM.StockTransfer)Conexion_SBO.m_oCompany.GetBusinessObject(SAPbobsCOM.BoObjectTypes.oStockTransfer);
+                                        oDoc.Browser.GetByKeys(oForm.BusinessObject.Key);
+                                        TipoImpresion = oDoc.UserFields.Fields.Item("U_SEI_IMPR").Value;
+                                        febosId = oDoc.UserFields.Fields.Item("U_SEI_FEBOSID").Value;
+
+                                        try
+                                        {
+                                            //oBPLId = ((SAPbouiCOM.ComboBox)oForm.Items.Item("2001").Specific).Value.Trim();
+                                            oBPLId = oDoc.BPLID.ToString();
+                                        }
+                                        catch (Exception)
+                                        {
+                                            oBPLId = "0";
+                                        }
+                                        
+                                        oRec = (SAPbobsCOM.Recordset)Conexion_SBO.m_oCompany.GetBusinessObject(SAPbobsCOM.BoObjectTypes.BoRecordset);
+                                        if (febosId.Equals(""))
+                                        {
+                                            BubbleEvent = false;
+
+                                            result = Msj_Appl.Errores(9, "Documento sin Febos Id");
+                                            Conexion_SBO.m_SBO_Appl.StatusBar.SetText(result.Mensaje, SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Error);
+                                        }
+                                        else
+                                        {
+                                            String rutapdfdescarga = "";
+                                            String rutaPDF = "";
+                                            //oRec.DoQuery("Select U_SEI_FEBOSID from OINV Where FolioNum = '" + oEditext.Value.ToString() + "' and DocSubType = '--'");
+                                            result = oFC.VisualizarPDF(febosId, 0, int.Parse(oBPLId));
+                                            if (result.Success == true)
+                                            {
+                                                String fechactual = DateTime.Now.ToString("yyyy-MM");
+                                                rutapdfdescarga = System.Configuration.ConfigurationManager.AppSettings["rutapdfdescarga"].ToString();
+                                                rutapdfdescarga = rutapdfdescarga + "\\" + fechactual + "\\52";
+                                                if (result.url != null)
+                                                {
+                                                    rutaPDF = rutapdfdescarga + "\\" + "TS" + "_" + oDoc.FolioNumber + ".pdf";
+                                                    oFC.obtenerPDF(result.url, rutaPDF, rutapdfdescarga);
+                                                }
+                                                //if (result.url2 != null)
+                                                //{
+                                                //    rutaPDF = rutapdfdescarga + "\\" + "TS" + "_" + oDoc.FolioNumber + "_C.pdf";
+                                                //    oFC.obtenerPDF(result.url2, rutaPDF, rutapdfdescarga);
+                                                //}
+                                            }
+                                            else
+                                            {
+                                                Conexion_SBO.m_SBO_Appl.StatusBar.SetText(result.Mensaje, SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Error);
+                                            }
+                                            //Comunes.GeneraDTE_Factura.ConstruirDTE(Int32.Parse(oRec.Fields.Item(0).Value.ToString()), oRec.Fields.Item(1).Value.ToString());
+                                        }
+                                        FuncionesComunes.LiberarObjetoGenerico(oDoc);
+                                    }
+                                }
+                                else {
+                                    Conexion_SBO.m_SBO_Appl.StatusBar.SetText("No se puede visualizar el documento. Documento no creado.", SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Error);
+
+                                }
+                            }
+                            else if (pVal.ItemUID.Equals("bt_trz"))
+                            {
+                                Conexion_SBO.m_SBO_Appl.StatusBar.SetText("Realizando traza del documento...", SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Warning);
+                                 if (pVal.EventType == SAPbouiCOM.BoEventTypes.et_ITEM_PRESSED){
+                                oDoc = (SAPbobsCOM.StockTransfer)Conexion_SBO.m_oCompany.GetBusinessObject(SAPbobsCOM.BoObjectTypes.oStockTransfer);
+                                if (oDoc.Browser.GetByKeys(oForm.BusinessObject.Key))
+                                {
+                                    febosId = oDoc.UserFields.Fields.Item("U_SEI_FEBOSID").Value;
+                                    if (febosId.Equals(""))
+                                    {
+                                        BubbleEvent = false;
+                                        
+                                        result = Msj_Appl.Errores(9, "Documento sin Febos Id");
+                                        Conexion_SBO.m_SBO_Appl.StatusBar.SetText(result.Mensaje, SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Error);
+                                    }
+                                    else
+                                    {
+                                        result=FuncionesComunes.TrazaDocumento(oDoc.UserFields.Fields.Item("U_SEI_FEBOSID").Value, null, oDoc);
+
+                                        if (result!=null && result.Success)
+                                        {
+                                            Conexion_SBO.m_SBO_Appl.StatusBar.SetText(result.Mensaje, SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Success);
+
+                                        }
+                                        else
+                                        {
+                                            Conexion_SBO.m_SBO_Appl.StatusBar.SetText(result.Mensaje, SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Error);
+                                        }
+                                    }
+
+                                }
+                            }
+                            }
+                            else if (pVal.ItemUID.Equals("57"))
+                            {
+                                Habilita_EnviarSII();
+                            }
+
+                        }
+                        else if (pVal.EventType == SAPbouiCOM.BoEventTypes.et_FORM_LOAD)
+                        {
+                            oForm = Conexion_SBO.m_SBO_Appl.Forms.Item(FormUID);
+                            SAPbouiCOM.ComboBox oCombobox = null;
+                            CargarEstructuraFEL();
+
+                            if (pVal.FormMode == 3 || pVal.FormMode == 2)
+                            {
+                                oForm.Freeze(true);
+                                panelvl = oForm.PaneLevel;
+                                oForm.PaneLevel = 0;
+                                oCombobox = (SAPbouiCOM.ComboBox)oForm.Items.Item("SEI_IND").Specific;
+                                oCombobox.Select("52", SAPbouiCOM.BoSearchKey.psk_ByValue);
+                                oForm.PaneLevel = panelvl;
+
+
+                                oForm.Freeze(false);
+                            }
+                        }
+                        else
+                        {
+                            //oForm = Conexion_SBO.m_SBO_Appl.Forms.Item(pVal.FormUID);
+
+                            if (pVal.EventType == SAPbouiCOM.BoEventTypes.et_ITEM_PRESSED)
+                            {
+                                if (pVal.ItemUID.Equals("57"))
+                                {
+                                    Habilita_EnviarSII();
+                                }
+                            }
+                            else if (pVal.EventType == SAPbouiCOM.BoEventTypes.et_COMBO_SELECT)
+                            {
+                                if (pVal.ItemUID.Equals("2001"))
+                                {
+                                    Habilita_EnviarSII();
+                                }
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+               
+                result =  Msj_Appl.Errores(14, "FormGuiaDespacho_TS.cs " + ex.Message);
+                Conexion_SBO.m_SBO_Appl.StatusBar.SetText(result.Mensaje, SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Error);
+            }
+        }
+
+        private static ResultMessage btn_EnviarSII()
+        {
+            SAPbobsCOM.Recordset oRec = null;
+            FuncionesComunes oFC = new FuncionesComunes();
+            SAPbobsCOM.Documents oDoc = null;
+            SAPbobsCOM.StockTransfer oSt = null;
+            ResultMessage result = null;
+            String rutaPDF = "";
+            String rutaDescargaPDF = "";
+            String msjeErrorValidacion = String.Empty;
+            Boolean errorValidacion = true;
+            ResultMessage resultValidacionDatosEmisor = null;
+            ArrayList formatosvalidos = new ArrayList();
+            formatosvalidos.AddRange(new int[] { 3, 5, 7, 8, 9, 99, 103, 108, 109, 110, 111, 117, 118, 119, 121, 125, 126, 128 });
+
+            oSt = (SAPbobsCOM.StockTransfer)Conexion_SBO.m_oCompany.GetBusinessObject(SAPbobsCOM.BoObjectTypes.oStockTransfer);
+            oSt.Browser.GetByKeys(oForm.BusinessObject.Key);
+
+            try
+            {
+                idMB = oSt.BPLID;
+            }
+            catch (Exception)
+            {
+                idMB = 0;
+            }
+
+            if (!oSt.UserFields.Fields.Item("U_SEI_IND").Value.ToString().Equals("52"))
+            {
+                errorValidacion = false;
+                msjeErrorValidacion = "Indicador Financiero Incorrecto";
+            }
+
+            if (!oSt.UserFields.Fields.Item("U_SEI_FEBOSID").Value.Equals(""))
+            {
+                errorValidacion = false;
+                msjeErrorValidacion = "Documento Enviado con Anterioridad";
+            }
+
+            if (SEI_FormAmbienteFebos.MultiRut == true)
+                resultValidacionDatosEmisor = oFC.validaCamposEmisor(idMB);
+            else
+                resultValidacionDatosEmisor = oFC.validaCamposEmisor();
+
+            if (errorValidacion)
+            {
+                Conexion_SBO.m_SBO_Appl.StatusBar.SetText("Enviando Documento " + oSt.DocNum.ToString() + " [DE" + oSt.DocEntry.ToString() + "-IND" + oSt.UserFields.Fields.Item("U_SEI_IND").Value.ToString() + "-BOO" + 15 + "]", SAPbouiCOM.BoMessageTime.bmt_Long, SAPbouiCOM.BoStatusBarMessageType.smt_Warning);
+                result = Comunes.GeneraDTE.ConstruirDTE(Int32.Parse(oSt.DocEntry.ToString()), oSt.UserFields.Fields.Item("U_SEI_IND").Value.ToString(), 67, 0);
+
+                if (result != null && result.Success)
+                {
+                    Conexion_SBO.m_SBO_Appl.StatusBar.SetText(result.Mensaje, SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Success);
+
+                    String query = "";
+                    String febos_ID = result.FebosId;
+                    String folio = result.folio;
+                    oFC = new FuncionesComunes();
+
+                    Conexion_SBO.m_SBO_Appl.StatusBar.SetText("Obteniendo PDF " + result.folio + " [DE" + oSt.DocEntry.ToString() + "-IND" + oSt.UserFields.Fields.Item("U_SEI_IND").Value.ToString() + "-BOO" + 13 + "]", SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Warning);
+                    result = oFC.VisualizarPDF(febos_ID, 1,result.idSucursal);
+
+                    if (result.Success == true)
+                    {
+                        String fechactual = DateTime.Now.ToString("yyyy-MM");
+                        rutaDescargaPDF = SEI_FormAmbienteFebos.urlFebos.Equals("1") ? System.Configuration.ConfigurationManager.AppSettings["rutapdfdescargaPr"].ToString() + "\\" + SEI_FormAmbienteFebos.razonSocial : System.Configuration.ConfigurationManager.AppSettings["rutapdfdescarga"].ToString() + "\\" + SEI_FormAmbienteFebos.razonSocial;
+                        rutaDescargaPDF = rutaDescargaPDF + "\\" + fechactual + "\\" + oSt.UserFields.Fields.Item("U_SEI_IND").Value.ToString();
+
+                        if (result.url != null)
+                        {
+                            rutaPDF = rutaDescargaPDF + "\\" + SEI_FormAmbienteFebos.razonSocial + "_" + "52" + "_" + folio + ".pdf";
+                            oFC.descargaPDF(result.url, rutaPDF, rutaDescargaPDF);
+                        }
+
+                        if (result.url2 != null)
+                        {
+                            rutaPDF = rutaDescargaPDF + "\\" + SEI_FormAmbienteFebos.razonSocial + "_" + "52" + "_" + folio + "C.pdf";
+                            oFC.descargaPDF(result.url2, rutaPDF, rutaDescargaPDF);
+                        }
+                    }
+                }
+                else
+                {
+                    Conexion_SBO.m_SBO_Appl.MessageBox("Documento NO enviado al SII : " + result.Mensaje, 1);
+
+                    if (formatosvalidos.Contains(result.codigo))
+                    {
+                        int respuesta = Conexion_SBO.m_SBO_Appl.MessageBox("Desea reportar el error al facturador electronico?.", 1, "SI", "NO", "");
+
+                        if (respuesta == 1)
+                        {
+                            SEI_FormTicketFebos oticket = new SEI_FormTicketFebos("SEI_TICK", result.FebosId, result.idSeguimiento);
+                        }
+                    }
+                    else if (result.codigo == 148)
+                    {
+                        FuncionesComunes.ReaAsignarFolioInternalID(result, null, oSt);
+                    }
+                }
+            }
+            else
+            {
+                Conexion_SBO.m_SBO_Appl.MessageBox("Documento NO enviado al SII : " + msjeErrorValidacion + resultValidacionDatosEmisor.Mensaje, 1);
+            }
+
+            FuncionesComunes.LiberarObjetoGenerico(oDoc);
+            return result;
+        }
+
+        private static void CargarEstructuraFEL()
+        {
+            SAPbouiCOM.Item oItem = null;
+            SAPbouiCOM.Button oButton = null;
+            SAPbouiCOM.Folder oFolder = null;
+            SAPbouiCOM.StaticText oStaticText = null;
+            SAPbouiCOM.ComboBox oCombobox = null;
+            try
+            {
+                int panel = FuncionesComunes.customPanel;
+
+                oForm.Width = oForm.Width + 120;
+                //Campo estatico Indicador de Traslado
+                oItem = oForm.Items.Add("st_ind", SAPbouiCOM.BoFormItemTypes.it_STATIC);
+                oItem.Left = oForm.Items.Item("10").Left;
+                oItem.Width = oForm.Items.Item("10").Width;
+                oItem.Top = oForm.Items.Item("10").Top + 55;
+                oItem.Height = oForm.Items.Item("10").Height;
+                oItem.ToPane = 0;
+                oItem.Visible = true;
+                oItem.FromPane = 0;
+                oStaticText = ((SAPbouiCOM.StaticText)(oItem.Specific));
+                oStaticText.Caption = "Indicador";
+
+                //Campo Combo Box Indicador de Traslado
+                oItem = oForm.Items.Add("SEI_IND", SAPbouiCOM.BoFormItemTypes.it_COMBO_BOX);
+                oItem.Left = oForm.Items.Item("31").Left;
+                oItem.Width = oForm.Items.Item("31").Width;
+                oItem.Top = oForm.Items.Item("st_ind").Top;
+                oItem.Height = oForm.Items.Item("31").Height;
+                oItem.DisplayDesc = true;
+                oItem.ToPane = 0;
+                oItem.FromPane = 0;
+                oItem.LinkTo = "st_ind";
+                oItem.Visible = true;
+                oCombobox = ((SAPbouiCOM.ComboBox)(oItem.Specific));
+                oCombobox.DataBind.SetBound(true, "OWTR", "U_SEI_IND");
+
+                oItem = oForm.Items.Add("bt_rpr", SAPbouiCOM.BoFormItemTypes.it_BUTTON);
+                oItem.Left = oForm.Items.Item("2").Left + oForm.Items.Item("2").Width + 10;
+                oItem.Width = oForm.Items.Item("1").Width;
+                oItem.Top = oForm.Items.Item("1").Top;
+                oItem.Height = oForm.Items.Item("1").Height;
+                oItem.FromPane = 0;
+                oItem.ToPane = 0;
+
+                oItem.SetAutoManagedAttribute(SAPbouiCOM.BoAutoManagedAttr.ama_Editable, -1, SAPbouiCOM.BoModeVisualBehavior.mvb_False);
+                oItem.SetAutoManagedAttribute(SAPbouiCOM.BoAutoManagedAttr.ama_Editable, 1, SAPbouiCOM.BoModeVisualBehavior.mvb_True);
+                oItem.SetAutoManagedAttribute(SAPbouiCOM.BoAutoManagedAttr.ama_Visible, -1, SAPbouiCOM.BoModeVisualBehavior.mvb_True);
+
+                oButton = ((SAPbouiCOM.Button)(oItem.Specific));
+                // set the caption
+                oButton.Caption = "Enviar SII";
+
+
+                oItem = oForm.Items.Add("bt_pdf", SAPbouiCOM.BoFormItemTypes.it_BUTTON);
+
+                if (ClaseFormulario.SEI_FormAmbienteFebos.SeDebeMoverBotones)
+                {
+                    oItem.Left = oForm.Items.Item("2").Left + oForm.Items.Item("2").Width + 10;
+                    oItem.Top = oForm.Items.Item("1").Top - 27;
+                }
+                else
+                {
+                    oItem.Left = oForm.Items.Item("bt_rpr").Left + oForm.Items.Item("bt_rpr").Width + 5;
+                    oItem.Top = oForm.Items.Item("1").Top;
+                }
+
+                oItem.Width = oForm.Items.Item("1").Width;
+                oItem.Height = oForm.Items.Item("1").Height;
+                oItem.FromPane = 0;
+                oItem.ToPane = 0;
+
+                oItem.SetAutoManagedAttribute(SAPbouiCOM.BoAutoManagedAttr.ama_Editable, -1, SAPbouiCOM.BoModeVisualBehavior.mvb_False);
+                oItem.SetAutoManagedAttribute(SAPbouiCOM.BoAutoManagedAttr.ama_Editable, 1, SAPbouiCOM.BoModeVisualBehavior.mvb_True);
+                oItem.SetAutoManagedAttribute(SAPbouiCOM.BoAutoManagedAttr.ama_Visible, -1, SAPbouiCOM.BoModeVisualBehavior.mvb_True);
+
+                oButton = ((SAPbouiCOM.Button)(oItem.Specific));
+                // set the caption
+                oButton.Caption = "Ver PDF";
+
+                if (!ClaseFormulario.SEI_FormAmbienteFebos.SeDebeMoverBotones)
+                {
+                    oItem = oForm.Items.Add("bt_trz", SAPbouiCOM.BoFormItemTypes.it_BUTTON);
+                    oItem.Left = oForm.Items.Item("bt_pdf").Left + oForm.Items.Item("bt_pdf").Width + 5;
+                    oItem.Width = oForm.Items.Item("1").Width;
+                    oItem.Top = oForm.Items.Item("1").Top;
+                    oItem.Height = oForm.Items.Item("1").Height;
+                    oItem.FromPane = 0;
+                    oItem.ToPane = 0;
+
+                    oItem.SetAutoManagedAttribute(SAPbouiCOM.BoAutoManagedAttr.ama_Editable, -1, SAPbouiCOM.BoModeVisualBehavior.mvb_False);
+                    oItem.SetAutoManagedAttribute(SAPbouiCOM.BoAutoManagedAttr.ama_Editable, 1, SAPbouiCOM.BoModeVisualBehavior.mvb_True);
+                    oItem.SetAutoManagedAttribute(SAPbouiCOM.BoAutoManagedAttr.ama_Visible, -1, SAPbouiCOM.BoModeVisualBehavior.mvb_True);
+
+                    oButton = ((SAPbouiCOM.Button)(oItem.Specific));
+                    // set the caption
+                    oButton.Caption = "Estado DTE";
+                }
+
+                oForm.PaneLevel = 1;
+            }
+            catch (Exception ex)
+            {
+                
+                result = Msj_Appl.Errores(14, "m_SBO_Appl_ItemEvent() > SEI_FormGuiaDespacho.cs " + ex.Message);
+                Conexion_SBO.m_SBO_Appl.StatusBar.SetText(result.Mensaje, SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Error);
+            }
+        }
+
+        private static void Habilita_EnviarSII()
+        {
+            int obId = 0;
+            try { obId = int.Parse(((SAPbouiCOM.ComboBox)oForm.Items.Item("2001").Specific).Value.Trim()); } catch { }
+            idMB = obId;
+            if (SEI_FormAmbienteFebos.MultiRut == true)
+            {
+                //verificar que tenga habilitado la opcion de facturar
+                if (SEI_FormAmbienteFebos.razonesSociales.Find(rs => rs.Id == obId).Habilitado == true)
+                {
+                    oForm.Items.Item("bt_rpr").Enabled = true;
+                }
+                else
+                {
+                    oForm.Items.Item("bt_rpr").Enabled = false;
+                }
+            }
+            else
+            {
+                oForm.Items.Item("bt_rpr").Enabled = true;
+            }
+        }
+    }
+}

@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="DBNeT" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="DBNeT" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="DBNeT">
+      <s:element name="putCustomerETDLoad">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Extras" type="tns:Extras" />
+            <s:element minOccurs="0" maxOccurs="1" name="Encabezado" type="tns:Encabezado" />
+            <s:element minOccurs="0" maxOccurs="1" name="Detalles" type="tns:ArrayOfDetalle" />
+            <s:element minOccurs="0" maxOccurs="1" name="DescuentosRecargosyOtros" type="tns:DescuentosRecargosyOtros" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Extras">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ValoresLibres" type="tns:ValoresLibres" />
+          <s:element minOccurs="0" maxOccurs="1" name="EnvioPdf" type="tns:ArrayOfEnvioPdf" />
+          <s:element minOccurs="0" maxOccurs="1" name="AccionesDTE" type="tns:ArrayOfAccionesDTE" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ValoresLibres">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ImprDestino" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValorLibre2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValorLibre3" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValorLibre4" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValorLibre5" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValorLibre6" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValorLibre7" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValorLibre8" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValorLibre9" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValorLibre10" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfEnvioPdf">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="EnvioPdf" nillable="true" type="tns:EnvioPdf" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="EnvioPdf">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="CamposEnvioPdf" type="tns:CamposEnvioPdf" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CamposEnvioPdf">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="nroLinea" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="mailEnvio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="mailCopia" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="mailCopiaOculta" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="mailMensaje" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfAccionesDTE">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="AccionesDTE" nillable="true" type="tns:AccionesDTE" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="AccionesDTE">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="codiAced" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="numeImpr" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="logo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="plantillaDocumento" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Encabezado">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="camposEncabezado" type="tns:CamposHead" />
+          <s:element minOccurs="0" maxOccurs="1" name="ActivEcon" type="tns:ArrayOfActividadEconomica" />
+          <s:element minOccurs="0" maxOccurs="1" name="ImptoReten" type="tns:ArrayOfImptoReten" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoBultos" type="tns:ArrayOfTipoBultos" />
+          <s:element minOccurs="0" maxOccurs="1" name="ImpRetOtr" type="tns:ArrayOfImpRetOtrMnda" />
+          <s:element minOccurs="0" maxOccurs="1" name="Comi" type="tns:ArrayOfComiOtros" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CamposHead">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="TipoDTE" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Version" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Folio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FchEmis" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IndNoRebaja" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoDespacho" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IndTraslado" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IndServicio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MntBruto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FmaPago" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FchCancel" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PeriodoDesde" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PeriodoHasta" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MedioPago" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TermPagoCdg" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TermPagoDias" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FchVenc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RUTEmisor" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RznSoc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="GiroEmis" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Sucursal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CdgSIISucur" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DirOrigen" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CmnaOrigen" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CiudadOrigen" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CdgVendedor" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RUTMandante" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RUTRecep" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CdgIntRecep" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RznSocRecep" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="GiroRecep" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Telefono" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DirRecep" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CmnaRecep" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CiudadRecep" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DirPostal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CmnaPostal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CiudadPostal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RUTSolicita" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Patente" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RUTTrans" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DirDest" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CmnaDest" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CiudadDest" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MntNeto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MntExe" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MntBase" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TasaIVA" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IVA" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IVANoRet" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CredEC" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MontoPeriodo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="GrntDep" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MontoNF" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MntTotal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SaldoAnterior" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="VlrPagar" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TpoImpresion" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MntCancel" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SaldoInsol" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FmaPagExp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoCtaPago" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NumCtaPago" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BcoPago" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="GlosaPagos" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CdgTraslado" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FolioAut" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FchAut" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodAdicSucur" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdAdicEmisor" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NumId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nacionalidad" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdAdicRecep" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CorreoRecep" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RUTChofer" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NombreChofer" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodModVenta" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodClauVenta" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TotClauVenta" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodViaTransp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NombreTransp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RUTCiaTransp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomCiaTransp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdAdicTransp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Booking" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Operador" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodPtoEmbarque" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdAdicPtoEmb" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodPtoDesemb" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdAdicPtoDesemb" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Tara" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodUnidMedTara" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PesoBruto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodUnidPesoBruto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PesoNeto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodUnidPesoNeto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TotItems" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TotBultos" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MntFlete" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MntSeguro" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodPaisRecep" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodPaisDestin" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TpoMoneda" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MntMargenCom" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IVAProp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IVATerc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TpoMonedaOtrMnda" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TpoCambio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MntNetoOtrMnda" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MntExeOtrMnda" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MntFaeCarneOtrMnda" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MntMargComOtrMnda" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IVAOtrMnda" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IVANoRetOtrMnda" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MntTotOtrMnda" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfActividadEconomica">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ActividadEconomica" nillable="true" type="tns:ActividadEconomica" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ActividadEconomica">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ActivEcon" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfImptoReten">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ImptoReten" nillable="true" type="tns:ImptoReten" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ImptoReten">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="TipoImp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TasaImp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MontoImp" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfTipoBultos">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="TipoBultos" nillable="true" type="tns:TipoBultos" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="TipoBultos">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="CodTpoBultos" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CantBultos" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Marcas" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdContainer" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Sello" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmisorSello" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfImpRetOtrMnda">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ImpRetOtrMnda" nillable="true" type="tns:ImpRetOtrMnda" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ImpRetOtrMnda">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="TipoImpOtrMnda" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="VlrImpOtrMnda" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TasaImpOtrMnda" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfComiOtros">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ComiOtros" nillable="true" type="tns:ComiOtros" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ComiOtros">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ValComNeto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValComExe" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValComIVA" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfDetalle">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Detalle" nillable="true" type="tns:Detalle" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Detalle">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Detalles" type="tns:CamposDetalle" />
+          <s:element minOccurs="0" maxOccurs="1" name="SubDescuentos" type="tns:ArrayOfSubDescuentos" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodItems" type="tns:ArrayOfCodItems" />
+          <s:element minOccurs="0" maxOccurs="1" name="SubRecargos" type="tns:ArrayOfSubRecargo" />
+          <s:element minOccurs="0" maxOccurs="1" name="SubCantidades" type="tns:ArrayOfSubCantidad" />
+          <s:element minOccurs="0" maxOccurs="1" name="TpoDocLiq" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CamposDetalle">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="NroLinDet" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IndExe" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NmbItem" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DscItem" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="QtyRef" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UnmdRef" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrcRef" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="QtyItem" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FchElabor" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FchVencim" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UnmdItem" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrcItem" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrcOtrMon" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FctConv" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValorDscto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DescuentoPct" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DescuentoMonto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RecargoPct" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RecargoMonto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodImpAdic" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MontoItem" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DctoOtrMnda" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RecargoOtrMnda" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MontoItemOtrMnda" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IndAgente" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MntBaseFaena" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MntMargComer" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrcConsFinal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Moneda" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfSubDescuentos">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="SubDescuentos" nillable="true" type="tns:SubDescuentos" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="SubDescuentos">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="TipoDscto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValorDscto" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfCodItems">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="CodItems" nillable="true" type="tns:CodItems" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CodItems">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="TpoCodigo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodItem" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfSubRecargo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="SubRecargo" nillable="true" type="tns:SubRecargo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="SubRecargo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="TipoRecargo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValorRecargo" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfSubCantidad">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="SubCantidad" nillable="true" type="tns:SubCantidad" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="SubCantidad">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="SubQty" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SubCod" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipCodSubQty" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="DescuentosRecargosyOtros">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Descuentos" type="tns:ArrayOfDescuentos" />
+          <s:element minOccurs="0" maxOccurs="1" name="Referencias" type="tns:ArrayOfReferencias" />
+          <s:element minOccurs="0" maxOccurs="1" name="ComisionesOtrosCargos" type="tns:ArrayOfComisionesOtrosCargos" />
+          <s:element minOccurs="0" maxOccurs="1" name="SubTotalesInformativos" type="tns:ArrayOfSubTotalesInformativos" />
+          <s:element minOccurs="0" maxOccurs="1" name="LineaDetalleSubTotal" type="tns:ArrayOfString" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfDescuentos">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Descuentos" nillable="true" type="tns:Descuentos" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Descuentos">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="NroLinDR" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TpoMov" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="GlosaDR" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TpoValor" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValorDR" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IndExeDR" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfReferencias">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Referencias" nillable="true" type="tns:Referencias" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Referencias">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="NroLinRef" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TpoDocRef" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IndGlobal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FolioRef" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RUTOtr" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FchRef" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodRef" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RazonRef" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfComisionesOtrosCargos">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ComisionesOtrosCargos" nillable="true" type="tns:ComisionesOtrosCargos" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ComisionesOtrosCargos">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="NroLinCom" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoMovim" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Glosa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TasaComision" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValComNeto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValComExe" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValComIVA" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfSubTotalesInformativos">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="SubTotalesInformativos" nillable="true" type="tns:SubTotalesInformativos" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="SubTotalesInformativos">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="NroLinea" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Glosa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Orden" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SubTotNeto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SubTotIVA" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SubTotAdic" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SubTotExe" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValSubtot" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="putCustomerETDLoadResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="putCustomerETDLoadResult" type="tns:Mensaje" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Mensaje">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Codigo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Mensajes" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TrackId" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="putCustomerETDLoadSoapIn">
+    <wsdl:part name="parameters" element="tns:putCustomerETDLoad" />
+  </wsdl:message>
+  <wsdl:message name="putCustomerETDLoadSoapOut">
+    <wsdl:part name="parameters" element="tns:putCustomerETDLoadResponse" />
+  </wsdl:message>
+  <wsdl:portType name="CustomerETDLoadASPSoap">
+    <wsdl:operation name="putCustomerETDLoad">
+      <wsdl:input message="tns:putCustomerETDLoadSoapIn" />
+      <wsdl:output message="tns:putCustomerETDLoadSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="CustomerETDLoadASPSoap" type="tns:CustomerETDLoadASPSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="putCustomerETDLoad">
+      <soap:operation soapAction="DBNeT/putCustomerETDLoad" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="CustomerETDLoadASPSoap12" type="tns:CustomerETDLoadASPSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="putCustomerETDLoad">
+      <soap12:operation soapAction="DBNeT/putCustomerETDLoad" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="CustomerETDLoadASP">
+    <wsdl:port name="CustomerETDLoadASPSoap" binding="tns:CustomerETDLoadASPSoap">
+      <soap:address location="http://localserv.aspandino.com/wssCustomerETDLoadASP/CustomerETDLoadASP.asmx" />
+    </wsdl:port>
+    <wsdl:port name="CustomerETDLoadASPSoap12" binding="tns:CustomerETDLoadASPSoap12">
+      <soap12:address location="http://localserv.aspandino.com/wssCustomerETDLoadASP/CustomerETDLoadASP.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

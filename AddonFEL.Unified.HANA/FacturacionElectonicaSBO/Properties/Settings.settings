@@ -1,0 +1,21 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="FacturacionElectonicaSBO.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="ListDoc" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT
+T0."DocEntry",
+T0."CardCode",
+T0."LicTradNum" AS RUT,
+T0."CardName",
+T0."TaxDate",
+T0."DocTotal",
+T0."Indicator",
+CONVERT(VARCHAR(30),'') AS Folio,
+CONVERT(VARCHAR(255),'') AS "Mensaje",
+T0."ObjType"
+FROM TABLE T0
+WHERE ISNULL(T0."FolioNum",0) = 0  DocSubType</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

@@ -1,0 +1,133 @@
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormCargaCAF.srf
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormConfigFel.srf
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormLibroCompra.xml
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormLibroGuias.xml
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormLibroVenta.xml
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Icono\fel3.jpg
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\App.config
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormDetalleCAF.srf
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormIdSeguimiento.srf
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormVerificarFolios.srf
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormTicketAutomatico.srf
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\FacturacionElectonicaSBO.exe.config
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\FacturacionElectonicaSBO.exe
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\FacturacionElectonicaSBO.pdb
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Newtonsoft.Json.dll
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\RestSharp.dll
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.AssemblyReference.cache
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\Interop.SAPbobsCOM.dll
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\Interop.SAPbouiCOM.dll
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.ResolveComReference.cache
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.Properties.Resources.resources
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.GenerateResource.cache
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.CoreCompileInputs.cache
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.CopyComplete
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.exe
+C:\Users\ConsultorDev1\Documents\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.pdb
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormCargaCAF.srf
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormConfigFel.srf
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormLibroCompra.xml
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormLibroGuias.xml
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormLibroVenta.xml
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Icono\fel3.jpg
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\App.config
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormDetalleCAF.srf
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormIdSeguimiento.srf
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormVerificarFolios.srf
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormTicketAutomatico.srf
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\FacturacionElectonicaSBO.exe.config
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\FacturacionElectonicaSBO.exe
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\FacturacionElectonicaSBO.pdb
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Newtonsoft.Json.dll
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\RestSharp.dll
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.AssemblyReference.cache
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\Interop.SAPbobsCOM.dll
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\Interop.SAPbouiCOM.dll
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.ResolveComReference.cache
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.Properties.Resources.resources
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.GenerateResource.cache
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.CoreCompileInputs.cache
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.CopyComplete
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.exe
+C:\Seidor\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.pdb
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormCargaCAF.srf
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormConfigFel.srf
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormFactMasiva.srf
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormLibroCompra.xml
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormLibroGuias.xml
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormLibroVenta.xml
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Icono\fel3.jpg
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\App.config
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormDetalleCAF.srf
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormIdSeguimiento.srf
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormVerificarFolios.srf
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormTicketAutomatico.srf
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\FacturacionElectonicaSBO.exe.config
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\FacturacionElectonicaSBO.exe
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\FacturacionElectonicaSBO.pdb
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Newtonsoft.Json.dll
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\RestSharp.dll
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\Interop.SAPbobsCOM.dll
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\Interop.SAPbouiCOM.dll
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.ResolveComReference.cache
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.Properties.Resources.resources
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.GenerateResource.cache
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.CoreCompileInputs.cache
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.CopyComplete
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.exe
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.pdb
+C:\Seidor\Ecasa\addonfel\AddonFEL.Unified.HANA\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.AssemblyReference.cache
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormCargaCAF.srf
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormConfigFel.srf
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormFactMasiva.srf
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormLibroCompra.xml
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormLibroGuias.xml
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormLibroVenta.xml
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Icono\fel3.jpg
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\App.config
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormDetalleCAF.srf
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormIdSeguimiento.srf
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormVerificarFolios.srf
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormTicketAutomatico.srf
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\FacturacionElectonicaSBO.exe.config
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\FacturacionElectonicaSBO.exe
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\FacturacionElectonicaSBO.pdb
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Newtonsoft.Json.dll
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\RestSharp.dll
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\Interop.SAPbobsCOM.dll
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\Interop.SAPbouiCOM.dll
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.ResolveComReference.cache
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.Properties.Resources.resources
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.GenerateResource.cache
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.CoreCompileInputs.cache
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.CopyComplete
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.exe
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.pdb
+C:\Seidor\Acciona\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.AssemblyReference.cache
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormCargaCAF.srf
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormConfigFel.srf
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormFactMasiva.srf
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormLibroCompra.xml
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormLibroGuias.xml
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormLibroVenta.xml
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Icono\fel3.jpg
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\App.config
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormDetalleCAF.srf
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormIdSeguimiento.srf
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormVerificarFolios.srf
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Formularios\FormTicketAutomatico.srf
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\FacturacionElectonicaSBO.exe.config
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\FacturacionElectonicaSBO.exe
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\FacturacionElectonicaSBO.pdb
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\Newtonsoft.Json.dll
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\bin\x64\Debug\RestSharp.dll
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.AssemblyReference.cache
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\Interop.SAPbobsCOM.dll
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\Interop.SAPbouiCOM.dll
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.ResolveComReference.cache
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.Properties.Resources.resources
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.GenerateResource.cache
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.CoreCompileInputs.cache
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.csproj.CopyComplete
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.exe
+C:\Users\ConsultorSeidor3\Documents\Visual Studio 2019\Fel\AddonFEL.Unified.HANA\FacturacionElectonicaSBO\obj\x64\Debug\FacturacionElectonicaSBO.pdb
